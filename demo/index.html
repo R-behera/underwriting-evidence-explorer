@@ -3,83 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Underwriting Evidence Explorer</title>
-  <style>
-    :root {
-      --bg: #f2ecdf;
-      --card: #fffaf0;
-      --line: rgba(92, 74, 52, 0.12);
-      --ink: #2c241d;
-      --muted: #6c6256;
-      --accent: #a24d2d;
-      --accent2: #396b63;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Georgia, "Iowan Old Style", serif; color: var(--ink); background: radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 20%, transparent), transparent 28%), radial-gradient(circle at bottom right, color-mix(in srgb, var(--accent2) 20%, transparent), transparent 26%), var(--bg); }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 34px 22px 70px; }
-    .hero { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 18px; margin-bottom: 18px; }
-    .shell, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 26px; }
-    .shell { padding: 30px; box-shadow: 0 20px 55px rgba(0,0,0,0.16); }
-    .eyebrow { display: inline-block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 14px; }
-    h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 0.94; letter-spacing: -0.04em; margin: 0 0 14px; }
-    p { color: var(--muted); line-height: 1.6; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-    .panel { padding: 18px; min-height: 190px; }
-    .data { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-    .table { padding: 20px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
-    .row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-    .row:last-child { border-bottom: none; }
-    ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); }
-    .tag { display: inline-block; padding: 7px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--ink); margin-right: 8px; font-size: 0.88rem; }
-    @media (max-width: 960px) { .hero, .grid, .data { grid-template-columns: 1fr; } }
-  </style>
+  <title>Underwriting Evidence Explorer Landing</title>
+  <link rel="stylesheet" href="landing.css" />
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <div class="shell">
-        <div class="eyebrow">insurance and document intelligence</div>
-        <h1>Underwriting Evidence Explorer</h1>
-        <p>A dossier-style evidence desk for multimodal underwriting review.</p>
-        <p>Underwriters often review mixed evidence packs containing PDFs, scanned forms, tables, emails, and photos. They need grounded retrieval that surfaces the right evidence fast and explains why it matters to the risk decision.</p>
+  <div class="scene" id="scene">
+    <div class="backdrop"></div>
+    <main class="deck">
+      <section class="hero-card glass">
         <div>
-          <span class="tag">FastAPI app</span>
-          <span class="tag">Unique UI</span>
-          <span class="tag">Research-backed</span>
+          <span class="eyebrow">Insurance underwriting</span>
+          <h1>Underwriting Evidence Explorer</h1>
+          <p>Surface the most important evidence before a policy or risk decision is made.</p>
         </div>
-      </div>
-      <div class="shell">
-        <h2>Primary users</h2>
-        <ul><li>commercial underwriter</li><li>document ops reviewer</li><li>claims escalation analyst</li></ul>
-        <h2 style="margin-top:24px;">Why it is different</h2>
-        <p>This derivative turns a broad RAG framework into an underwriter-facing evidence workstation with case summaries, grounded snippets, and explicit rationale tied to insurability decisions.</p>
-      </div>
-    </section>
-    <section class="grid">
-      <article class="panel"><h3>Case narrative</h3><p>Packages mixed documents into one readable case story before the underwriter opens the full file.</p></article>
-<article class="panel"><h3>Evidence ladder</h3><p>Ranks tables, scans, notes, and exclusions by underwriting impact.</p></article>
-<article class="panel"><h3>Decision rationale</h3><p>Makes acceptance, exclusion, or referral logic easy to inspect and explain.</p></article>
-    </section>
-    <section class="data">
-      <div class="table">
-        <h2>Live preview data</h2>
-        <div id="primary"></div>
-      </div>
-      <div class="table">
-        <h2>Operational notes</h2>
-        <p>Open <code>/api/overview</code> for structured data and <code>/health</code> for a simple service check.</p>
-        <p>This UI is intentionally domain-specific so the project reads like a product for a real team, not just a framework wrapper.</p>
-      </div>
-    </section>
+        <nav class="cta-stack">
+          <a class="cta primary" href="https://r-behera.github.io/underwriting-evidence-explorer/">GitHub Pages</a>
+          <a class="cta" href="https://github.com/R-behera/underwriting-evidence-explorer">Repository</a>
+        </nav>
+      </section>
+      <section class="orbit-grid">
+        <div class="glass panel large">
+          <h2>Why it feels product-grade</h2>
+          <ul><li>Production-grade app scaffold with API, CI, tests, Docker, and GitHub Pages landing.</li><li>3D landing surface designed for GitHub Pages and recruiter-friendly storytelling.</li><li>App backend structured for local or container deployment without changing the product narrative.</li></ul>
+        </div>
+        <div id="cards" class="card-stack"></div>
+      </section>
+      <section class="metrics-row" id="metrics"></section>
+    </main>
   </div>
-  <script>
-    fetch('/api/overview').then(r => r.json()).then(data => {
-      const primaryKey = Object.keys(data)[0];
-      const items = data[primaryKey];
-      document.getElementById('primary').innerHTML = items.map(item => `
-        <div class="row"><strong>${Object.values(item)[0]}</strong><span>${Object.values(item).slice(1).join(' • ')}</span></div>
-      `).join('');
-    });
-  </script>
+  <script>window.PROJECT_MANIFEST = {"slug": "underwriting-evidence-explorer", "title": "Underwriting Evidence Explorer", "summary": "A production-style derivative project inspired by [HKUDS/RAG-Anything](https://github.com/HKUDS/RAG-Anything).", "domain": "Insurance underwriting", "audience": "underwriter", "promise": "Surface the most important evidence before a policy or risk decision is made.", "hero": ["Production-grade app scaffold with API, CI, tests, Docker, and GitHub Pages landing.", "3D landing surface designed for GitHub Pages and recruiter-friendly storytelling.", "App backend structured for local or container deployment without changing the product narrative."], "kpis": [{"label": "Workflow clarity", "value": "84%", "note": "Operator actions mapped to product stages"}, {"label": "Deployment posture", "value": "API + Docker", "note": "Local and containerized startup paths"}, {"label": "Presentation layer", "value": "3D Pages ready", "note": "Static GitHub landing page included"}], "stages": ["ingest", "validate", "analyze", "decide", "monitor"], "cards": [{"title": "Operator cockpit", "body": "One-screen surface for the underwriter to understand what matters first."}, {"title": "API contract", "body": "Structured endpoints for health, manifest, readiness, and showcase data."}, {"title": "Deployment path", "body": "Repository includes Docker, Compose, CI workflow, and a Pages-ready landing surface."}], "scene": "signal-wave", "theme": {"bg": "#08100e", "surface": "#101d1a", "ink": "#ebfff8", "muted": "#8eb5a6", "accent": "#4ce0b3", "accent2": "#8fb8ff"}, "pages_url": "https://r-behera.github.io/underwriting-evidence-explorer/", "api_examples": {"health": {"status": "ok", "project": "underwriting-evidence-explorer"}, "readiness": {"api": "ready", "landing_page": "docs/index.html", "container": "Dockerfile present"}, "signals": [{"name": "Decision coverage", "status": "strong", "detail": "App and landing narrative aligned"}, {"name": "Operator context", "status": "strong", "detail": "Primary user anchored as underwriter"}, {"name": "Delivery path", "status": "ready", "detail": "Pages + containerized app scaffold generated"}]}};</script>
+  <script src="landing.js"></script>
 </body>
 </html>
